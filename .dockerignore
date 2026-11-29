@@ -1,0 +1,9 @@
+.git
+.gitignore
+.venv
+.env
+__pychache__
+*.pyc
+data/
+docs/
+reports/
