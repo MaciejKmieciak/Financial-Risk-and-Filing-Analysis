@@ -10,3 +10,5 @@ pgvector
 pypdf
 pydantic
 pytest
+openai
+python-dotenv
