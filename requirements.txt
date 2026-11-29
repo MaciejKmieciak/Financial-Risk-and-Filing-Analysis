@@ -1,0 +1,12 @@
+torch
+scikit-learn
+pandas
+numpy
+joblib
+fastapi
+uvicorn
+psycopg[binary]
+pgvector
+pypdf
+pydantic
+pytest
