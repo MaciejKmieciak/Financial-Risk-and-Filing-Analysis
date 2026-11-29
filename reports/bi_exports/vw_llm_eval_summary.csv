@@ -1,0 +1,4 @@
+run_id,llm_model,case_type,cases_evaluated,decision_accuracy,schema_validity_rate,citation_grounding_rate,hallucination_rate,validation_pass_rate,avg_latency_ms,total_prompt_tokens,total_completion_tokens,total_tokens
+20261129_190443,gemini-3.8-flash,boundary,10,1.0000,1.0000,1.0000,0.0000,1.0000,20872.8,40778,5980,46758
+20261129_190443,gemini-3.8-flash,e2e_mlp,8,1.0000,1.0000,1.0000,0.0000,1.0000,22377.8,32587,4760,37347
+20261129_190244,gemini-3.8-flash,e2e_mlp,3,1.0000,1.0000,1.0000,0.0000,1.0000,22913.7,12495,1995,14490
