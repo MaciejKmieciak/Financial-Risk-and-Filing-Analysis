@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 
 from src.db import check_db_health, save_predictions_batch
 from src.model import CreditRiskMLP
+from src.agents import DEFAULT_LLM_MODEL, assess_application
 
 
 class CreditApplicationInput(BaseModel):
@@ -149,3 +150,16 @@ def predict_batch(
 ) -> BatchPredictionResponse:
     predictions = run_scoring(payload.applications, threshold)
     return BatchPredictionResponse(count=len(predictions), predictions=predictions)
+
+
+@app.post("/assess")
+def assess_new_application(
+    payload: CreditApplicationInput,
+    threshold: float = Query(default=0.5, ge=0.0, le=1.0),
+    model_name: str = Query(default=DEFAULT_LLM_MODEL),
+) -> dict:
+    scored = run_scoring([payload], threshold)[0]
+    return assess_application(
+        application_id=scored.application_id,
+        model_name=model_name,
+    )
